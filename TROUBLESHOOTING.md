@@ -13,6 +13,7 @@
 | `ORA-00942: table or view does not exist` | Tabel sesi 22 belum ada | Jalankan `db/catchup/` |
 | `GAGAL  data/setoran.json tidak bisa dibaca sebagai JSON` | Agent menulis teks lain di luar array JSON | Minta agent menulis ulang file sesuai OUTPUT FORMAT |
 | Shift+Tab tidak mengubah mode di Windows | Shortcut terminal berbeda | Ketik `/plan` di depan prompt 3.1 sebagai gantinya |
+| `npm : File C:\Program Files\nodejs\npm.ps1 cannot be loaded because running scripts is disabled on this system` (Windows PowerShell) | Execution policy Windows memblokir script `.ps1`, termasuk `npm.ps1` | Jalankan sekali `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`, jawab `Y`, lalu ulangi; atau ganti `npm` dengan `npm.cmd` (mis. `npm.cmd test`) |
 | `cek-lab.mjs`: `challenge/lab.json tidak bisa dibaca` | Perintah dijalankan di luar folder lab, atau JSON rusak (koma, kutip) | Pindah ke folder yang sedang dikerjakan (`demo-1` sampai `demo-4`, atau `lab`); periksa baris yang disebut pesan error |
 | `cek-lab.mjs`: `commit test harus dibuat sebelum file modul ada` | Test dan modul masuk commit yang sama, atau modul di-commit lebih dulu | Kerjakan fitur berikutnya dengan nama modul baru mengikuti urutan L.3 lalu L.4, dan perbarui `lab.json` serta prompt |
 | Limit pemakaian akun habis | Kuota per 5 jam terpakai | Lanjutkan peran reviewer/security checker di laptop lain; tunggu reset atau pakai akun cadangan tim |
