@@ -6,7 +6,7 @@
 
 Kerjakan 1.1-1.6: siapkan repo, jalankan Claude Code, buat `CLAUDE.md`, lalu commit.
 
-**Demo instruktur (±20 menit):** cara kerja coding agent, permission mode, `CLAUDE.md`, alur git saat bekerja dengan agent, lalu membuka folder lab: dialog trust, status bar, dan satu permission prompt nyata. **Ikuti (±20 menit):** langkah 1.1-1.6 di bawah.
+**Dikerjakan bersama (±40 menit):** instruktur membawakan cara kerja coding agent, permission mode, `CLAUDE.md`, dan alur git, sementara peserta mengerjakan langkah 1.1-1.6 di bawah serentak. Checkpoint: 1.2 status bar `manual mode on`, 1.4 `CLAUDE.md` dari `/init`, 1.6 commit pertama tim. Yang tertinggal lanjut dari README dengan bantuan pendamping.
 
 ## 1.1 Siapkan repo
 
@@ -89,7 +89,8 @@ Tempel isi `prompts/a2-rapikan-claude-md.txt`. Claude Code menampilkan diff dan 
 Commit dilakukan manusia, bukan agent. Di kotak prompt Claude Code, ketik `!` untuk masuk mode bash (perintah dijalankan langsung oleh tim, bukan oleh agent), lalu:
 
 ```bash
-git add CLAUDE.md && git commit -m "docs: CLAUDE.md dari /init + aturan tim"
+!git add CLAUDE.md
+!git commit -m "docs: CLAUDE.md dari /init + aturan tim"
 ```
 
 Output perintah dari mode bash ikut masuk ke percakapan. Jangan pernah menjalankan `!cat .env` atau perintah lain yang mencetak rahasia.

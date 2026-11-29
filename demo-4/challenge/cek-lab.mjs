@@ -201,7 +201,7 @@ let hasilTest = null;
     const diperiksa = ['challenge/lab.json', filePrompt, modul, fileTest, 'review/log-approval.md'].filter(ada);
     const kena = diperiksa.filter((f) => rahasia.some((re) => re.test(baca(f))));
     if (!kena.length) { poin += 2; lolos.push('secret'); }
-    else catatan.push(`aman: pola kredensial ditemukan di ${kena.join(', ')}`);
+    else catatan.push(`aman: pola credential ditemukan di ${kena.join(', ')}`);
   }
   beri('7. Aman: .env, dependency, secret', `${lolos.length} dari 3 cek`, poin, 5);
 }

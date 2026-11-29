@@ -1,6 +1,6 @@
 # 24 - Claude Code & Responsible AI-assisted Coding
 
-Lab ini memakai Claude Code di repo kecil Tabungan UMKM untuk tiga pekerjaan: mengenali code base, membuat data dari input terstruktur dan tidak terstruktur, lalu memperbaiki kode yang tidak aman dengan test. Semua dikerjakan per tim dengan peran bergilir, dan setiap hasil AI dicek dengan alat yang tidak bergantung pada AI: Oracle, script cek, dan `npm test`. Hasil akhirnya: `CLAUDE.md` berisi aturan tim, seed tambahan yang lolos constraint, hasil ekstraksi catatan setoran, dan perbaikan SQL injection dengan test lulus, plus log approval. Aturan validasi (Demo 4) diperagakan instruktur dan latihan fitur ALP dengan test dikerjakan mandiri di luar kelas. Di akhir sesi, tiap group mempresentasikan database ALP dari sesi 21-23 (16.00-17.00).
+Lab ini memakai Claude Code di repo kecil Tabungan UMKM untuk tiga pekerjaan: mengenali code base, membuat data dari input terstruktur dan tidak terstruktur, lalu memperbaiki kode yang tidak aman dengan test. Semua dikerjakan per tim dengan peran bergilir, dan setiap hasil AI dicek dengan alat yang tidak bergantung pada AI: Oracle, script cek, dan `npm test`. Hasil akhirnya: `CLAUDE.md` berisi aturan tim, seed tambahan yang lolos constraint, hasil ekstraksi catatan setoran, dan perbaikan SQL injection dengan test lulus, plus log approval. Aturan validasi (Demo 4) dikerjakan bersama sampai langkah awal 4.1, dan latihan fitur ALP dengan test dikerjakan mandiri di luar kelas. Di akhir sesi, tiap group mempresentasikan database ALP dari sesi 21-23 (16.00-17.00).
 
 ## Environment & Tools
 
@@ -59,7 +59,7 @@ Claude Code dipakai sebagai asisten; keputusan dan commit tetap di anggota group
 Langkah umum:
 
 1. Buka repo group di VS Code, jalankan `claude` dari folder repo (status bar harus `manual mode on`). Repo group belum punya `.claude/settings.json`: salin dari folder lab ini, atau tekan Shift+Tab sampai kembali ke manual mode.
-2. Tempel prompt CONTEXT / TASK / RULES / OUTPUT FORMAT. RULES memuat awalan tabel ALP group, data simulasi berpenanda `SIM`, dan file yang boleh berubah.
+2. Tempel prompt CONTEXT / TASK / RULES / OUTPUT FORMAT. RULES memuat awalan tabel ALP group, data simulasi bertanda `SIM`, dan file yang boleh berubah.
 3. Baca diff sebelum menyetujui. Jalankan sendiri `00-run-all.sql` dan `cek-lab.sql`; jangan percaya laporan agent.
 4. Commit oleh anggota group, bukan agent.
 
@@ -112,26 +112,26 @@ flowchart LR
 
 ### Rubrik project (100 poin)
 
-Dinilai instruktur saat presentasi. Repo pukul 23.59 hanya untuk serah terima.
+Dinilai instruktur saat presentasi. Push repo sampai pukul 23.59 hanya untuk handover.
 
 | Komponen | Poin | Yang ditunjukkan | Cara menilai |
 | --- | --- | --- | --- |
-| A. ERD + data dictionary | 25 | ERD, skor `cek-erd.mjs` | Skor ÷ 80 × 15; entity sesuai fitur MVP (4); tabel user + role (3); satu aturan data dijelaskan alasannya (3) |
+| A. ERD + data dictionary | 25 | ERD, skor `cek-erd.mjs` | Skor ÷ 80 × 10; perubahan dari starter dijelaskan alasannya (5); entity sesuai fitur MVP (4); tabel user + role (3); satu aturan data dijelaskan alasannya (3) |
 | B. Database | 35 | `00-run-all.sql` live, skor `cek-lab.sql` 22, satu input salah | Skor ÷ 80 × 25; bangun ulang live tanpa error (5); input salah ditolak dengan kode ORA (3); data contoh masuk akal untuk tema (2) |
 | C. Laporan + kesiapan backend | 15 | View laporan, peta fitur di README | `<awalan>_LAP_RINGKASAN` tampil dengan data (6); peta mencakup tiap fitur MVP (6); 2-3 endpoint pertama (3) |
 | D. Penyampaian | 25 | | Masalah, ide dan produk BNI → data runtut (8); alur jelas, selesai 5 menit (7); tanya jawab dijawab dengan data/query (10) |
 
 ### Setelah presentasi
 
-Tenggat push final: hari ini pukul 23.59. Kumpulkan link repo group. Repo diserahkan ke pengajar backend (Node.js/Express) sebagai paket: `README.md`, `docs/` (ERD, data dictionary, review), dan `db/` (`00-run-all.sql` sampai `07-index.sql`).
+Deadline push final: hari ini pukul 23.59. Kumpulkan link repo group. Repo diserahkan ke pengajar backend (Node.js/Express) sebagai paket: `README.md`, `docs/` (ERD, data dictionary, `starter-changes.md`), dan `db/` (`00-run-all.sql` sampai `07-index.sql`).
 
 ## Studi Kasus
 
-Tim melanjutkan aplikasi contoh **Tabungan UMKM** untuk bank fiktif. Code base ini menyiapkan validasi transaksi dan query laporan yang nanti dipakai REST API di sesi 29-33. Tim operasional juga mengirim dua bahan: kebutuhan data contoh tambahan untuk test laporan, dan catatan setoran petugas lapangan yang ditulis bebas di chat. Semua data di lab ini data simulasi: rekening `SIM-`, CIF `CIF-SIM-`, email `@example.com`. Data nasabah asli, kredensial, dan kode internal tidak boleh masuk ke prompt.
+Tim melanjutkan aplikasi contoh **Tabungan UMKM** untuk bank fiktif. Code base ini menyiapkan validasi transaksi dan query laporan yang nanti dipakai REST API di sesi 29-33. Tim operasional juga mengirim dua bahan: kebutuhan data contoh tambahan untuk test laporan, dan catatan setoran petugas lapangan yang ditulis bebas di chat. Semua data di lab ini data simulasi: rekening `SIM-`, CIF `CIF-SIM-`, email `@example.com`. Data nasabah asli, credential, dan kode internal tidak boleh masuk ke prompt.
 
 ## Peran Tim
 
-Satu laptop menjalankan Claude Code (driver). Anggota lain memegang peran berikut dan bergilir tiap Demo (Demo 4 diperagakan instruktur) dan di latihan mandiri:
+Satu laptop menjalankan Claude Code (driver). Anggota lain memegang peran berikut dan bergilir tiap Demo (Demo 4 hanya langkah awal 4.1) dan di latihan mandiri:
 
 | Peran | Tugas |
 | --- | --- |

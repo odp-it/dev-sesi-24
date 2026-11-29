@@ -6,7 +6,7 @@
 
 Di kelas, Demo 4 diperagakan instruktur (±10 menit) karena waktu kelas dipakai untuk presentasi project. Kerjakan 4.1-4.2 secara mandiri setelah kelas: tambah aturan validasi dengan test dulu, review diff, lalu commit. Commit 4.1 dipakai di latihan mandiri folder `lab`.
 
-**Demo instruktur di kelas (±10 menit):** instruktur memperagakan alur test dulu, plan, edit dengan izin, `npm test`, review diff, commit oleh tim. Bagian ini juga contoh agent membuat boilerplate dan starter code: kerangka test dan kode baru ditulis agent, diterima setelah `npm test` dan review. **Mandiri di luar kelas:** peserta mengerjakan langkah 4.1-4.2 di bawah, dan hasilnya (commit 4.1) dibutuhkan untuk latihan mandiri di bagian Lab.
+**Dikerjakan bersama di kelas (±8 menit):** instruktur dan peserta mengerjakan langkah awal 4.1: test ditulis dulu dan dipastikan gagal, lalu plan mode, sejauh waktu. Edit dengan izin, `npm test`, review diff, dan commit oleh tim dikerjakan mandiri. Bagian ini juga contoh agent membuat boilerplate dan starter code: template test dan kode baru ditulis agent, diterima setelah `npm test` dan review. **Mandiri di luar kelas:** peserta menyelesaikan langkah 4.1-4.2 di bawah, dan hasilnya (commit 4.1) dibutuhkan untuk latihan mandiri di bagian Lab.
 
 ## 4.1 Aturan validasi baru, test dulu
 
@@ -23,7 +23,8 @@ Yang harus terlihat di jawaban agent: test baru gagal dulu, lalu semua lulus. Re
 2. Commit oleh tim, lalu cek riwayat dan log:
 
 ```bash
-git add src/validator.js test/validator.test.js && git commit -m "feat(validator): tolak rekening tidak aktif dan nominal tidak valid"
+git add src/validator.js test/validator.test.js
+git commit -m "feat(validator): tolak rekening tidak aktif dan nominal tidak valid"
 git log --oneline
 ```
 

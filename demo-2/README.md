@@ -6,7 +6,7 @@
 
 Kerjakan 2.1-2.4: prompt untuk input terstruktur dan tidak terstruktur, lalu cek hasilnya di luar AI.
 
-**Demo instruktur (±17 menit):** prompt umum dibanding prompt berstruktur, plan mode, prompt dengan input terstruktur (schema, kode, aturan saldo) dan input tidak terstruktur (catatan bebas), serta cara mengecek hasilnya di luar AI. **Ikuti (±28 menit):** langkah 2.1-2.4.
+**Dikerjakan bersama (±45 menit):** instruktur membawakan prompt umum dibanding prompt berstruktur, plan mode, prompt dengan input terstruktur (schema, kode, aturan saldo) dan input tidak terstruktur (catatan bebas), serta cara mengecek hasilnya di luar AI. Tim mengerjakan langkah 2.1-2.4 serentak. Checkpoint: 2.1 seed 5 / 6 / 20 `COCOK`, 2.2 12 catatan = 12 record dengan `perlu_cek`, 2.4 `cek-setoran.js` `OK`.
 
 ## 2.1 Seed SQL dari schema
 
@@ -58,7 +58,8 @@ OK  bentuk data sesuai aturan
 ## 2.3 Commit
 
 ```bash
-git add db/seed-tambahan.sql data/setoran.json && git commit -m "feat: seed tambahan dan hasil ekstraksi setoran"
+git add db/seed-tambahan.sql data/setoran.json
+git commit -m "feat: seed tambahan dan hasil ekstraksi setoran"
 ```
 
 ## 2.4 Cek silang ke database

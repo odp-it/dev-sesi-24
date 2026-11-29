@@ -45,7 +45,7 @@ git add test/alp-<nama>.test.js challenge/lab.json prompts/lab-alp.txt
 git commit -m "test(alp): kasus penerimaan <nama fitur>"
 ```
 
-File modul tidak boleh ikut commit ini. Tanpa agent: salin `challenge/template-test.js` ke path `test` di `lab.json`.
+File modul tidak boleh ikut commit ini. Tanpa agent: salin `challenge/template-uji.js` ke path `test` di `lab.json`.
 
 ## L.4 Implementasi, review diff, commit
 
@@ -78,15 +78,10 @@ Perintahnya sama di macOS, Linux, dan Windows PowerShell. Script membaca file da
 | 4. Test menangkap fungsi salah | 10 | `cek-lab.mjs` | Test gagal saat fungsi diganti versi "selalu valid" dan "selalu ditolak" |
 | 5. Test dulu di riwayat Git | 10 | `cek-lab.mjs` | Commit test dibuat sebelum file modul ada; modul dan test sudah di-commit |
 | 6. Log approval Lab | 10 | `cek-lab.mjs` | Minimal 3 baris `Lab` lengkap |
-| 7. Aman | 5 | `cek-lab.mjs` | `.env` tidak dilacak Git, tanpa dependency baru, tanpa pola kredensial |
-| Review diff | 10 | Review tim lain | Checklist terisi untuk fitur Lab, hanya file yang diminta yang berubah, reviewer bisa menjelaskan kodenya dalam 1 menit |
-| Aturan bisnis | 5 | Review tim lain | Aturan cocok dengan tema ALP group dan kasus mengetes nilai di batas |
-| Prompt dan data simulasi | 5 | Review tim lain | `RULES` bisa dicek, semua data di kasus dan test data simulasi |
+| 7. Aman | 5 | `cek-lab.mjs` | `.env` tidak dilacak Git, tanpa dependency baru, tanpa pola credential |
+| Review diff | 10 | Review | Checklist terisi untuk fitur Lab, hanya file yang diminta yang berubah, reviewer bisa menjelaskan kodenya dalam 1 menit |
+| Aturan bisnis | 5 | Review | Aturan cocok dengan tema ALP group dan kasus mengetes nilai di batas |
+| Prompt dan data simulasi | 5 | Review | `RULES` bisa dicek, semua data di kasus dan test data simulasi |
 | **Total** | **100** | 80 otomatis + 20 manual | |
 
 Kalau waktu terbatas, dahulukan kriteria 2-5 (55 poin). Skor kurang dari 60: lanjutkan sampai memenuhi rubrik. Latihan ini tidak dikumpulkan dan tidak masuk nilai project; cek sendiri dengan `cek-lab.mjs` dan daftar rubrik di atas.
-
-## Bonus Lab (opsional, maks. +10, cek sendiri)
-
-1. (+5) Input tidak terstruktur untuk ALP group: tulis minimal 5 baris catatan bebas simulasi sesuai tema group, lalu buat prompt yang mengubahnya menjadi `data/alp-<nama>.json` dengan aturan jangan menebak, `perlu_cek`, dan `alasan_cek` (pola `prompts/b2-ekstrak-catatan.txt`). Tim mencocokkan setiap record dengan tandanya sendiri.
-2. (+5) Sebelum commit `feat(alp)` (atau pada perubahan perbaikan sesudahnya), jalankan `prompts/c3-review-keamanan.txt`. Buktikan atau bantah minimal satu temuan di kode, lalu catat di tabel "Temuan keamanan".
