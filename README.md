@@ -1,6 +1,6 @@
 # 24 - Claude Code & Responsible AI-assisted Coding
 
-Lab ini memakai Claude Code di repo kecil Tabungan UMKM untuk tiga pekerjaan: mengenali code base, membuat data dari input terstruktur dan tidak terstruktur, lalu memperbaiki kode yang tidak aman dengan test. Semua dikerjakan per tim dengan peran bergilir, dan setiap hasil AI dicek dengan alat yang tidak bergantung pada AI: Oracle, script cek, dan `npm test`. Hasil akhirnya: `CLAUDE.md` berisi aturan tim, seed tambahan yang lolos constraint, hasil ekstraksi catatan setoran, dan perbaikan SQL injection dengan test lulus, plus log approval. Aturan validasi (Demo 4) diperagakan instruktur dan latihan fitur ALP dengan test dikerjakan mandiri di luar kelas. Di akhir sesi, tiap kelompok mempresentasikan database ALP dari sesi 21-23 (16.00-17.00).
+Lab ini memakai Claude Code di repo kecil Tabungan UMKM untuk tiga pekerjaan: mengenali code base, membuat data dari input terstruktur dan tidak terstruktur, lalu memperbaiki kode yang tidak aman dengan test. Semua dikerjakan per tim dengan peran bergilir, dan setiap hasil AI dicek dengan alat yang tidak bergantung pada AI: Oracle, script cek, dan `npm test`. Hasil akhirnya: `CLAUDE.md` berisi aturan tim, seed tambahan yang lolos constraint, hasil ekstraksi catatan setoran, dan perbaikan SQL injection dengan test lulus, plus log approval. Aturan validasi (Demo 4) diperagakan instruktur dan latihan fitur ALP dengan test dikerjakan mandiri di luar kelas. Di akhir sesi, tiap group mempresentasikan database ALP dari sesi 21-23 (16.00-17.00).
 
 ## Environment & Tools
 
@@ -45,29 +45,29 @@ Data bulk sesi 23 masih ada (`SELECT COUNT(*) FROM transactions;` lebih dari `20
 
 Belum punya tabel sesi 22 di `ALP_DEV`? Jalankan `db/catchup/01-schema.sql` lalu `db/catchup/02-seed.sql` dengan **Run Script (F5)**. Isinya sama dengan file lab sesi 22. Hasil akhir `02-seed.sql`: `3` cabang, `12` nasabah, `15` rekening, `125` transaksi, total saldo `218000000`.
 
-## Claude Code untuk Repo Kelompok
+## Claude Code untuk Repo Group
 
-Claude Code dipakai sebagai asisten; keputusan dan commit tetap di anggota kelompok. Kelompok boleh memakainya untuk melengkapi repo ALP sebelum presentasi dan setelah kelas, dengan aturan sesi 24: manual mode, review diff sebelum menyetujui edit, tanpa data asli, dan commit dilakukan manusia. Tiap Demo punya padanan di repo kelompok.
+Claude Code dipakai sebagai asisten; keputusan dan commit tetap di anggota group. Group boleh memakainya untuk melengkapi repo ALP sebelum presentasi dan setelah kelas, dengan aturan sesi 24: manual mode, review diff sebelum menyetujui edit, tanpa data asli, dan commit dilakukan manusia. Tiap Demo punya padanan di repo group.
 
-| Demo sesi 24 | Pemakaian di repo kelompok | File yang disentuh |
+| Demo sesi 24 | Pemakaian di repo group | File yang disentuh |
 | --- | --- | --- |
-| Demo 1 · `CLAUDE.md` dan aturan tim | Buat `CLAUDE.md` repo kelompok: awalan tabel, data simulasi, larangan `DROP` tanpa izin | `CLAUDE.md` |
-| Demo 2.1 · seed dari schema | Tambah data contoh dari `db/01-ddl.sql` kelompok, lalu cek dengan `db/03-test-invalid.sql` dan `cek-lab.sql` | `db/02-seed.sql` |
+| Demo 1 · `CLAUDE.md` dan aturan tim | Buat `CLAUDE.md` repo group: awalan tabel, data simulasi, larangan `DROP` tanpa izin | `CLAUDE.md` |
+| Demo 2.1 · seed dari schema | Tambah data contoh dari `db/01-ddl.sql` group, lalu cek dengan `db/03-test-invalid.sql` dan `cek-lab.sql` | `db/02-seed.sql` |
 | Demo 3 · review keamanan | Periksa query di `db/05-laporan.sql` dan peta fitur: pakai bind variable, bukan string disambung | `db/05-laporan.sql`, `README.md` |
-| Demo 4 · test dulu | Latihan mandiri (lihat bagian Lab di bawah): aturan bisnis tema kelompok dengan test | `src/alp/`, `test/` |
+| Demo 4 · test dulu | Latihan mandiri (lihat bagian Lab di bawah): aturan bisnis tema group dengan test | `src/alp/`, `test/` |
 
 Langkah umum:
 
-1. Buka repo kelompok di VS Code, jalankan `claude` dari folder repo (status bar harus `manual mode on`). Repo kelompok belum punya `.claude/settings.json`: salin dari folder lab ini, atau tekan Shift+Tab sampai kembali ke manual mode.
-2. Tempel prompt CONTEXT / TASK / RULES / OUTPUT FORMAT. RULES memuat awalan tabel kelompok, data simulasi berpenanda `SIM`, dan file yang boleh berubah.
+1. Buka repo group di VS Code, jalankan `claude` dari folder repo (status bar harus `manual mode on`). Repo group belum punya `.claude/settings.json`: salin dari folder lab ini, atau tekan Shift+Tab sampai kembali ke manual mode.
+2. Tempel prompt CONTEXT / TASK / RULES / OUTPUT FORMAT. RULES memuat awalan tabel ALP group, data simulasi berpenanda `SIM`, dan file yang boleh berubah.
 3. Baca diff sebelum menyetujui. Jalankan sendiri `00-run-all.sql` dan `cek-lab.sql`; jangan percaya laporan agent.
-4. Commit oleh anggota kelompok, bukan agent.
+4. Commit oleh anggota group, bukan agent.
 
 Data dan kode asli BNI tidak boleh masuk prompt. Seed tambahan yang berasal dari agent harus lolos constraint dan dicek di Oracle sebelum di-commit.
 
-## Presentasi Project Kelompok (16.00-17.00)
+## Presentasi Project Group (16.00-17.00)
 
-7 kelompok × (5 menit presentasi + 3 menit tanya jawab). **Tanpa slide**: README repo kelompok menjadi alur bicara, demo langsung di VS Code dari laptop salah satu anggota. Urutan diumumkan di akhir sesi 23. Kelompok berikutnya menyiapkan laptop selama tanya jawab kelompok sebelumnya.
+7 group × (5 menit presentasi + 3 menit tanya jawab). **Tanpa slide**: README repo group menjadi alur bicara, demo langsung di VS Code dari laptop salah satu anggota. Urutan diumumkan di akhir sesi 23. Group berikutnya menyiapkan laptop selama tanya jawab group sebelumnya.
 
 ```mermaid
 ---
@@ -77,15 +77,15 @@ config:
     wrappingWidth: 260
 ---
 flowchart LR
-  s21["Sesi 21<br/>Tahap 1<br/>ERD + kamus data"]
+  s21["Sesi 21<br/>Tahap 1<br/>ERD + data dictionary"]
   s22["Sesi 22<br/>Tahap 2<br/>tabel + data contoh"]
   s23["Sesi 23<br/>Tahap 3<br/>laporan + index"]
-  s24["Sesi 24 · sesi ini<br/>16.00<br/>presentasi kelompok"]
+  s24["Sesi 24 · sesi ini<br/>16.00<br/>presentasi group"]
   be["Sesi backend<br/>Node.js/Express"]
-  s21 -->|kamus data| s22
+  s21 -->|data dictionary| s22
   s22 -->|tabel + data| s23
   s23 -->|README + bukti cek| s24
-  s24 -->|repo kelompok| be
+  s24 -->|repo group| be
   style s21 fill:#1C4587,color:#fff,stroke:#1C4587
   style s22 fill:#1C4587,color:#fff,stroke:#1C4587
   style s23 fill:#1C4587,color:#fff,stroke:#1C4587
@@ -103,7 +103,7 @@ flowchart LR
 ### Checklist sebelum presentasi
 
 - [ ] `00-run-all.sql` jalan dua kali berturut-turut tanpa error, di laptop yang dipakai presentasi.
-- [ ] ERD punya tabel user + role; ERD dan kamus sama dengan tabel di database.
+- [ ] ERD punya tabel user + role; ERD dan data dictionary sama dengan tabel di database.
 - [ ] `03-test-invalid.sql` minimal 3 perintah ditolak, kode ORA dicatat di komentar.
 - [ ] Empat view laporan ada; `<awalan>_cek_validasi` 0 baris.
 - [ ] Bagian "Bukti cek" di README terisi (skor `cek-erd.mjs`, `cek-lab.sql` sesi 22 dan 23; script cek ada di folder `lab` repo `dev-sesi-21`, `dev-sesi-22`, dan `dev-sesi-23`).
@@ -116,14 +116,14 @@ Dinilai instruktur saat presentasi. Repo pukul 23.59 hanya untuk serah terima.
 
 | Komponen | Poin | Yang ditunjukkan | Cara menilai |
 | --- | --- | --- | --- |
-| A. ERD + kamus data | 25 | ERD, skor `cek-erd.mjs` | Skor ÷ 80 × 15; entity sesuai fitur MVP (4); tabel user + role (3); satu aturan data dijelaskan alasannya (3) |
+| A. ERD + data dictionary | 25 | ERD, skor `cek-erd.mjs` | Skor ÷ 80 × 15; entity sesuai fitur MVP (4); tabel user + role (3); satu aturan data dijelaskan alasannya (3) |
 | B. Database | 35 | `00-run-all.sql` live, skor `cek-lab.sql` 22, satu input salah | Skor ÷ 80 × 25; bangun ulang live tanpa error (5); input salah ditolak dengan kode ORA (3); data contoh masuk akal untuk tema (2) |
 | C. Laporan + kesiapan backend | 15 | View laporan, peta fitur di README | `<awalan>_LAP_RINGKASAN` tampil dengan data (6); peta mencakup tiap fitur MVP (6); 2-3 endpoint pertama (3) |
 | D. Penyampaian | 25 | | Masalah, ide dan produk BNI → data runtut (8); alur jelas, selesai 5 menit (7); tanya jawab dijawab dengan data/query (10) |
 
 ### Setelah presentasi
 
-Tenggat push final: hari ini pukul 23.59. Kumpulkan link repo kelompok. Repo diserahkan ke pengajar backend (Node.js/Express) sebagai paket: `README.md`, `docs/` (ERD, kamus data, review), dan `db/` (`00-run-all.sql` sampai `07-index.sql`).
+Tenggat push final: hari ini pukul 23.59. Kumpulkan link repo group. Repo diserahkan ke pengajar backend (Node.js/Express) sebagai paket: `README.md`, `docs/` (ERD, data dictionary, review), dan `db/` (`00-run-all.sql` sampai `07-index.sql`).
 
 ## Studi Kasus
 

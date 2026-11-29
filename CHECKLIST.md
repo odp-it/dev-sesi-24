@@ -12,8 +12,8 @@ Di kelas:
 - [ ] `node scripts/cek-setoran.js` berakhir dengan `OK  bentuk data sesuai aturan`, dan setiap beda dengan tanda tim sudah diputuskan
 - [ ] 3.1: `npm test` lulus, test lebih banyak dari 10, dan input berbahaya hanya ada di `binds`
 - [ ] `review/log-approval.md` terisi minimal 4 baris dari Demo 1-3
-- [ ] Presentasi project kelompok selesai dalam 5 menit, checklist sebelum presentasi terpenuhi
-- [ ] Repo kelompok di-push dan link dikumpulkan sebelum 23.59
+- [ ] Presentasi project group selesai dalam 5 menit, checklist sebelum presentasi terpenuhi
+- [ ] Repo group di-push dan link dikumpulkan sebelum 23.59
 
 Latihan mandiri di luar kelas (tidak dinilai):
 
@@ -33,6 +33,6 @@ Latihan mandiri di luar kelas (tidak dinilai):
 | `git log --oneline` di akhir kelas | 4 commit: commit awal + 1.6 + 2.3 + 3.1; 5 commit setelah 4.1 mandiri |
 | `node challenge/cek-lab.mjs` sebelum latihan mandiri dikerjakan | `Subtotal otomatis 0 / 80` |
 | `node challenge/cek-lab.mjs` setelah latihan mandiri | Tabel 7 kriteria dan `Subtotal otomatis [N] / 80`; test dan commit Lab berbeda tiap tim |
-| Presentasi kelompok | `00-run-all.sql` jalan tanpa error, satu input salah ditolak dengan kode ORA, `<awalan>_LAP_RINGKASAN` tampil, rubrik project 100 poin |
+| Presentasi group | `00-run-all.sql` jalan tanpa error, satu input salah ditolak dengan kode ORA, `<awalan>_LAP_RINGKASAN` tampil, rubrik project 100 poin |
 
 Jawaban agent (kalimat, urutan, nama test) berbeda tiap tim dan tiap run. Yang dinilai adalah hasil cek di atas, bukan kemiripan teks.
