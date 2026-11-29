@@ -106,7 +106,7 @@ flowchart LR
 - [ ] ERD punya tabel user + role; ERD dan kamus sama dengan tabel di database.
 - [ ] `03-test-invalid.sql` minimal 3 perintah ditolak, kode ORA dicatat di komentar.
 - [ ] Empat view laporan ada; `<awalan>_cek_validasi` 0 baris.
-- [ ] Bagian "Bukti cek" di README terisi (skor `cek-erd.py`, `cek-lab.sql` sesi 22 dan 23; script cek ada di folder `lab` repo `dev-sesi-21`, `dev-sesi-22`, dan `dev-sesi-23`).
+- [ ] Bagian "Bukti cek" di README terisi (skor `cek-erd.mjs`, `cek-lab.sql` sesi 22 dan 23; script cek ada di folder `lab` repo `dev-sesi-21`, `dev-sesi-22`, dan `dev-sesi-23`).
 - [ ] Semua bagian `TODO` di README terisi.
 - [ ] Koneksi `ALP_DEV @ FREEPDB1` aktif dan `docker ps` menunjukkan `oracle-alp (healthy)`.
 
@@ -116,7 +116,7 @@ Dinilai instruktur saat presentasi. Repo pukul 23.59 hanya untuk serah terima.
 
 | Komponen | Poin | Yang ditunjukkan | Cara menilai |
 | --- | --- | --- | --- |
-| A. ERD + kamus data | 25 | ERD, skor `cek-erd.py` | Skor ÷ 80 × 15; entity sesuai fitur MVP (4); tabel user + role (3); satu aturan data dijelaskan alasannya (3) |
+| A. ERD + kamus data | 25 | ERD, skor `cek-erd.mjs` | Skor ÷ 80 × 15; entity sesuai fitur MVP (4); tabel user + role (3); satu aturan data dijelaskan alasannya (3) |
 | B. Database | 35 | `00-run-all.sql` live, skor `cek-lab.sql` 22, satu input salah | Skor ÷ 80 × 25; bangun ulang live tanpa error (5); input salah ditolak dengan kode ORA (3); data contoh masuk akal untuk tema (2) |
 | C. Laporan + kesiapan backend | 15 | View laporan, peta fitur di README | `<awalan>_LAP_RINGKASAN` tampil dengan data (6); peta mencakup tiap fitur MVP (6); 2-3 endpoint pertama (3) |
 | D. Penyampaian | 25 | | Masalah, ide dan produk BNI → data runtut (8); alur jelas, selesai 5 menit (7); tanya jawab dijawab dengan data/query (10) |

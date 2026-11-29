@@ -6,7 +6,7 @@
 
 Di kelas, Demo 4 diperagakan instruktur (±10 menit) karena waktu kelas dipakai untuk presentasi project. Kerjakan 4.1-4.2 secara mandiri setelah kelas: tambah aturan validasi dengan test dulu, review diff, lalu commit. Commit 4.1 dipakai di latihan mandiri folder `lab`.
 
-**Demo instruktur di kelas (±10 menit):** instruktur memperagakan alur test dulu, plan, edit dengan izin, `npm test`, review diff, commit oleh tim. **Mandiri di luar kelas:** peserta mengerjakan langkah 4.1-4.2 di bawah, dan hasilnya (commit 4.1) dibutuhkan untuk latihan mandiri di bagian Lab.
+**Demo instruktur di kelas (±10 menit):** instruktur memperagakan alur test dulu, plan, edit dengan izin, `npm test`, review diff, commit oleh tim. Bagian ini juga contoh agent membuat boilerplate dan starter code: kerangka test dan kode baru ditulis agent, diterima setelah `npm test` dan review. **Mandiri di luar kelas:** peserta mengerjakan langkah 4.1-4.2 di bawah, dan hasilnya (commit 4.1) dibutuhkan untuk latihan mandiri di bagian Lab.
 
 ## 4.1 Aturan validasi baru, test dulu
 
