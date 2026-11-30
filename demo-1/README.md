@@ -2,7 +2,7 @@
 
 [Persiapan](../README.md) · [Troubleshooting](../TROUBLESHOOTING.md)
 
-> Buka folder ini langsung di VS Code dan lakukan persiapan project di sini (`.env`, install, atau `git init`).
+> Semua Demo (1-4) dikerjakan terus di folder ini: satu repo git dan satu session Claude Code, jadi riwayat commit dan `CLAUDE.md` tetap tersambung.
 
 Kerjakan 1.1-1.6: siapkan repo, jalankan Claude Code, buat `CLAUDE.md`, lalu commit.
 
@@ -86,7 +86,7 @@ Tempel isi `prompts/a2-rapikan-claude-md.txt`. Claude Code menampilkan diff dan 
 
 ## 1.6 Commit oleh tim
 
-Commit dilakukan manusia, bukan agent. Di kotak prompt Claude Code, ketik `!` untuk masuk mode bash (perintah dijalankan langsung oleh tim, bukan oleh agent), lalu:
+Commit dilakukan tim sendiri. Di kotak prompt Claude Code, ketik `!` untuk masuk mode bash (perintah dijalankan langsung oleh tim tanpa lewat agent), lalu:
 
 ```bash
 !git add CLAUDE.md

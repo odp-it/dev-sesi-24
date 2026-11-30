@@ -2,11 +2,25 @@
 
 [Persiapan](../README.md) · [Troubleshooting](../TROUBLESHOOTING.md)
 
-> Hasil Demo 1 sudah terisi di folder ini. Buka folder ini langsung di VS Code dan lakukan persiapan project di sini (`.env`, install, atau `git init`).
+> Lanjutkan Demo ini di folder `demo-1` bila Demo sebelumnya selesai. Tertinggal? Folder ini titik catch-up: hasil Demo 1 sudah terisi di folder ini. Buka folder ini di VS Code, lalu siapkan repo:
+>
+> ```bash
+> git init -b main
+> git add .
+> git commit -m "chore: titik awal catch-up demo-2"
+> cp .env.example .env
+> npm test
+> ```
+>
+> Windows PowerShell: sama, kecuali `Copy-Item .env.example .env`. Lalu jalankan `claude` dari folder ini.
 
 Kerjakan 2.1-2.4: prompt untuk input terstruktur dan tidak terstruktur, lalu cek hasilnya di luar AI.
 
 **Dikerjakan bersama (±45 menit):** instruktur membawakan prompt umum dibanding prompt berstruktur, plan mode, prompt dengan input terstruktur (schema, kode, aturan saldo) dan input tidak terstruktur (catatan bebas), serta cara mengecek hasilnya di luar AI. Tim mengerjakan langkah 2.1-2.4 serentak. Checkpoint: 2.1 seed 5 / 6 / 20 `COCOK`, 2.2 12 catatan = 12 record dengan `perlu_cek`, 2.4 `cek-setoran.js` `OK`.
+
+## Pembuka Demo 2 · Prompt umum vs prompt spesifik (bersama)
+
+Tempel isi `prompts/demo-prompt-umum.txt`, izinkan agent membuat `db/seed-umum.sql`, lalu lihat isinya: periode dan rentang kode dipilih agent sendiri, tanpa tabel cek. File ini hanya pembanding dan tidak dijalankan ke Oracle. Setelah dibahas, hapus `db/seed-umum.sql` lewat Explorer VS Code (klik kanan, **Delete**) supaya tidak ikut commit, lalu lanjut 2.1 dengan prompt spesifik.
 
 ## 2.1 Seed SQL dari schema
 

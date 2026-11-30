@@ -2,9 +2,19 @@
 
 [Persiapan](../README.md) · [Troubleshooting](../TROUBLESHOOTING.md)
 
-> Hasil Demo 1 sampai Demo 3 sudah terisi di folder ini. Buka folder ini langsung di VS Code dan lakukan persiapan project di sini (`.env`, install, atau `git init`).
+> Lanjutkan Demo ini di folder `demo-1` bila Demo sebelumnya selesai. Tertinggal? Folder ini titik catch-up: hasil Demo 1 sampai Demo 3 sudah terisi di folder ini. Buka folder ini di VS Code, lalu siapkan repo:
+>
+> ```bash
+> git init -b main
+> git add .
+> git commit -m "chore: titik awal catch-up demo-4"
+> cp .env.example .env
+> npm test
+> ```
+>
+> Windows PowerShell: sama, kecuali `Copy-Item .env.example .env`. Lalu jalankan `claude` dari folder ini.
 
-Di kelas, Demo 4 diperagakan instruktur (±10 menit) karena waktu kelas dipakai untuk presentasi project. Kerjakan 4.1-4.2 secara mandiri setelah kelas: tambah aturan validasi dengan test dulu, review diff, lalu commit. Commit 4.1 dipakai di latihan mandiri folder `lab`.
+Kerjakan 4.1-4.2: tambah aturan validasi dengan test dulu, review diff, lalu commit. Di kelas hanya langkah awal 4.1 yang dikerjakan bersama (±8 menit); sisanya mandiri setelah kelas.
 
 **Dikerjakan bersama di kelas (±8 menit):** instruktur dan peserta mengerjakan langkah awal 4.1: test ditulis dulu dan dipastikan gagal, lalu plan mode, sejauh waktu. Edit dengan izin, `npm test`, review diff, dan commit oleh tim dikerjakan mandiri. Bagian ini juga contoh agent membuat boilerplate dan starter code: template test dan kode baru ditulis agent, diterima setelah `npm test` dan review. **Mandiri di luar kelas:** peserta menyelesaikan langkah 4.1-4.2 di bawah, dan hasilnya (commit 4.1) dibutuhkan untuk latihan mandiri di bagian Lab.
 

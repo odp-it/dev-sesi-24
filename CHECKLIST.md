@@ -30,9 +30,9 @@ Latihan mandiri di luar kelas (tidak dinilai):
 | `node scripts/cek-setoran.js` | `Catatan: 12 | Record: 12`, minimal satu baris `perlu_cek`, akhir `OK  bentuk data sesuai aturan` |
 | `npm test` setelah 3.1 (dan 4.1 bila dikerjakan mandiri) | `fail 0`, jumlah `tests` lebih dari 10 |
 | `node scripts/cetak-query.js mutasi "SIM-1000001' OR '1'='1" 2026-03` setelah 3.1 | SQL memakai `:account_no`, input hanya ada di `binds` |
-| `git log --oneline` di akhir kelas | 4 commit: commit awal + 1.6 + 2.3 + 3.1; 5 commit setelah 4.1 mandiri |
+| `git log --oneline` di akhir kelas (folder `demo-1`) | 4 commit: commit awal + 1.6 + 2.3 + 3.1; 5 commit setelah 4.1 mandiri. Folder catch-up: commit awal catch-up + commit Demo itu |
 | `node challenge/cek-lab.mjs` sebelum latihan mandiri dikerjakan | `Subtotal otomatis 0 / 80` |
 | `node challenge/cek-lab.mjs` setelah latihan mandiri | Tabel 7 kriteria dan `Subtotal otomatis [N] / 80`; test dan commit Lab berbeda tiap tim |
 | Presentasi group | `00-run-all.sql` jalan tanpa error, satu input salah ditolak dengan kode ORA, `<awalan>_LAP_RINGKASAN` tampil, rubrik project 100 poin |
 
-Jawaban agent (kalimat, urutan, nama test) berbeda tiap tim dan tiap run. Yang dinilai adalah hasil cek di atas, bukan kemiripan teks.
+Jawaban agent (kalimat, urutan, nama test) berbeda tiap tim dan tiap run. Yang dinilai adalah hasil cek di atas; kalimat jawaban tidak perlu sama.

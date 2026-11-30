@@ -1,6 +1,6 @@
 # 24 - Claude Code & Responsible AI-assisted Coding
 
-Lab ini memakai Claude Code di repo kecil Tabungan UMKM untuk tiga pekerjaan: mengenali code base, membuat data dari input terstruktur dan tidak terstruktur, lalu memperbaiki kode yang tidak aman dengan test. Semua dikerjakan per tim dengan peran bergilir, dan setiap hasil AI dicek dengan alat yang tidak bergantung pada AI: Oracle, script cek, dan `npm test`. Hasil akhirnya: `CLAUDE.md` berisi aturan tim, seed tambahan yang lolos constraint, hasil ekstraksi catatan setoran, dan perbaikan SQL injection dengan test lulus, plus log approval. Aturan validasi (Demo 4) dikerjakan bersama sampai langkah awal 4.1, dan latihan fitur ALP dengan test dikerjakan mandiri di luar kelas. Di akhir sesi, tiap group mempresentasikan database ALP dari sesi 21-23 (16.00-17.00).
+Sesi ini memakai Claude Code di repo kecil Tabungan UMKM untuk tiga pekerjaan: mengenali code base, membuat data dari input terstruktur dan tidak terstruktur, lalu memperbaiki kode yang tidak aman dengan test. Semua dikerjakan per tim dengan peran bergilir, dan setiap hasil AI dicek dengan alat yang tidak bergantung pada AI: Oracle, script cek, dan `npm test`. Hasil akhirnya: `CLAUDE.md` berisi aturan tim, seed tambahan yang lolos constraint, hasil ekstraksi catatan setoran, dan perbaikan SQL injection dengan test lulus, plus log approval. Aturan validasi (Demo 4) dikerjakan bersama sampai langkah awal 4.1, dan latihan fitur ALP dengan test dikerjakan mandiri di luar kelas. Di akhir sesi, tiap group mempresentasikan database ALP dari sesi 21-23 (16.00-17.00).
 
 ## Environment & Tools
 
@@ -41,9 +41,21 @@ Di Windows, Git for Windows disarankan supaya Claude Code bisa memakai Git Bash.
 | Oracle | `docker ps` | `oracle-alp` dengan status `Up ... (healthy)`. Kalau mati: buka Docker Desktop, `docker start oracle-alp`, tunggu `(healthy)` |
 | Data sesi 22 | Di SQL Developer, koneksi `ALP_DEV @ FREEPDB1`: `SELECT COUNT(*) FROM branches;` | `3` |
 
-Data bulk sesi 23 masih ada (`SELECT COUNT(*) FROM transactions;` lebih dari `200000`)? Jalankan `03b-hapus-bulk.sql` dari folder lab sesi 23 dulu. Rekening test bulk `SIM-2000001` sampai `SIM-2000500` memakai rentang yang sama dengan 2.1 dan membuat `ORA-00001`.
+Data bulk sesi 23 masih ada (`SELECT COUNT(*) FROM transactions;` lebih dari `200000`)? Jalankan `demo-3/03b-hapus-bulk.sql` dari repo `dev-sesi-23` dulu (**F5**). Rekening test bulk `SIM-2000001` sampai `SIM-2000500` memakai rentang yang sama dengan 2.1 dan membuat `ORA-00001`.
 
 Belum punya tabel sesi 22 di `ALP_DEV`? Jalankan `db/catchup/01-schema.sql` lalu `db/catchup/02-seed.sql` dengan **Run Script (F5)**. Isinya sama dengan file lab sesi 22. Hasil akhir `02-seed.sql`: `3` cabang, `12` nasabah, `15` rekening, `125` transaksi, total saldo `218000000`.
+
+## Folder Repo
+
+| Folder | Isi |
+| --- | --- |
+| [`demo-1/`](demo-1/) | Demo 1-4 dikerjakan terus di sini: satu repo git dan satu session Claude Code |
+| [`demo-2/`](demo-2/) | Titik catch-up Demo 2, hasil Demo 1 sudah terisi |
+| [`demo-3/`](demo-3/) | Titik catch-up Demo 3, hasil Demo 1-2 sudah terisi |
+| [`demo-4/`](demo-4/) | Titik catch-up Demo 4, hasil Demo 1-3 sudah terisi |
+| [`lab/`](lab/) | Latihan mandiri setelah kelas (tidak dinilai) |
+
+Setiap folder punya `README.md` berisi langkahnya.
 
 ## Claude Code untuk Repo Group
 
@@ -54,14 +66,14 @@ Claude Code dipakai sebagai asisten; keputusan dan commit tetap di anggota group
 | Demo 1 · `CLAUDE.md` dan aturan tim | Buat `CLAUDE.md` repo group: awalan tabel, data simulasi, larangan `DROP` tanpa izin | `CLAUDE.md` |
 | Demo 2.1 · seed dari schema | Tambah data contoh dari `db/01-ddl.sql` group, lalu cek dengan `db/03-test-invalid.sql` dan `cek-lab.sql` | `db/02-seed.sql` |
 | Demo 3 · review keamanan | Periksa query di `db/05-laporan.sql` dan peta fitur: pakai bind variable, bukan string disambung | `db/05-laporan.sql`, `README.md` |
-| Demo 4 · test dulu | Latihan mandiri (lihat bagian Lab di bawah): aturan bisnis tema group dengan test | `src/alp/`, `test/` |
+| Demo 4 · test dulu | Latihan mandiri (lihat README folder `lab`): aturan bisnis tema group dengan test | `src/alp/`, `test/` |
 
 Langkah umum:
 
-1. Buka repo group di VS Code, jalankan `claude` dari folder repo (status bar harus `manual mode on`). Repo group belum punya `.claude/settings.json`: salin dari folder lab ini, atau tekan Shift+Tab sampai kembali ke manual mode.
+1. Buka repo group di VS Code, jalankan `claude` dari folder repo (status bar harus `manual mode on`). Repo group belum punya `.claude/settings.json`: salin `.claude/settings.json` dari folder `demo-1` repo `dev-sesi-24`, atau tekan Shift+Tab sampai kembali ke manual mode.
 2. Tempel prompt CONTEXT / TASK / RULES / OUTPUT FORMAT. RULES memuat awalan tabel ALP group, data simulasi bertanda `SIM`, dan file yang boleh berubah.
 3. Baca diff sebelum menyetujui. Jalankan sendiri `00-run-all.sql` dan `cek-lab.sql`; jangan percaya laporan agent.
-4. Commit oleh anggota group, bukan agent.
+4. Commit dilakukan anggota group sendiri.
 
 Data dan kode asli BNI tidak boleh masuk prompt. Seed tambahan yang berasal dari agent harus lolos constraint dan dicek di Oracle sebelum di-commit.
 
@@ -117,7 +129,7 @@ Dinilai instruktur saat presentasi. Push repo sampai pukul 23.59 hanya untuk han
 | Komponen | Poin | Yang ditunjukkan | Cara menilai |
 | --- | --- | --- | --- |
 | A. ERD + data dictionary | 25 | ERD, skor `cek-erd.mjs` | Skor ÷ 80 × 10; perubahan dari starter dijelaskan alasannya (5); entity sesuai fitur MVP (4); tabel user + role (3); satu aturan data dijelaskan alasannya (3) |
-| B. Database | 35 | `00-run-all.sql` live, skor `cek-lab.sql` 22, satu input salah | Skor ÷ 80 × 25; bangun ulang live tanpa error (5); input salah ditolak dengan kode ORA (3); data contoh masuk akal untuk tema (2) |
+| B. Database | 35 | `00-run-all.sql` live, skor `cek-lab.sql` sesi 22, satu input salah | Skor ÷ 80 × 25; bangun ulang live tanpa error (5); input salah ditolak dengan kode ORA (3); data contoh masuk akal untuk tema (2) |
 | C. Laporan + kesiapan backend | 15 | View laporan, peta fitur di README | `<awalan>_LAP_RINGKASAN` tampil dengan data (6); peta mencakup tiap fitur MVP (6); 2-3 endpoint pertama (3) |
 | D. Penyampaian | 25 | | Masalah, ide dan produk BNI → data runtut (8); alur jelas, selesai 5 menit (7); tanya jawab dijawab dengan data/query (10) |
 
@@ -142,7 +154,7 @@ Satu laptop menjalankan Claude Code (driver). Anggota lain memegang peran beriku
 
 Tim bertiga: reviewer merangkap security checker. Akun Claude hanya dipakai pemiliknya di laptopnya sendiri. Kalau tim hanya punya satu akun, driver tetap pemilik akun sepanjang lab, dan peran navigator, reviewer, security checker yang bergilir.
 
-Aturan izin selama lab:
+Aturan izin selama sesi ini:
 - Pilih **1. Yes** untuk setiap permission prompt, kecuali navigator menolak. Jangan pilih **Yes, and switch to auto mode**: lab ini melatih approval checkpoint.
 - **Yes, and don't ask again** hanya untuk `npm test`.
 - Catat setiap permission prompt di `review/log-approval.md`.

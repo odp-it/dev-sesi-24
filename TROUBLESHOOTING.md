@@ -9,6 +9,9 @@
 | Prompt terkirim sepotong saat diketik ulang | Enter mengirim prompt | Tempel isi file dari `prompts/`, jangan diketik ulang |
 | `/security-review` gagal: `fatal: ambiguous argument 'origin/HEAD...': unknown revision` | Repo lab tidak punya remote `origin` | Pakai `prompts/c3-review-keamanan.txt` |
 | `ORA-00001: unique constraint ... violated` saat menjalankan seed | Seed dijalankan dua kali tanpa `ROLLBACK`, atau kode di luar rentang `2xxx` | `ROLLBACK;`, cek rentang kode di seed, jalankan sekali saja |
+| `ORA-00001` di 2.1 dan `SELECT COUNT(*) FROM transactions;` lebih dari `200000` | Data bulk sesi 23 (`SIM-2000001` dan seterusnya) masih ada | `ROLLBACK;`, jalankan `demo-3/03b-hapus-bulk.sql` dari repo `dev-sesi-23` (**F5**), lalu ulangi 2.1 |
+| `'claude' is not recognized` / `claude: command not found` setelah install | Folder install belum masuk PATH di terminal itu | Tutup dan buka terminal baru; di Windows bila masih gagal, tambahkan `%USERPROFILE%\.local\bin` ke PATH user |
+| Error koneksi di SQL Developer (`IO Error`, `ORA-125xx`) | Container Oracle mati atau Docker Desktop belum jalan | Jalankan Docker Desktop, `docker start oracle-alp`, tunggu `(healthy)` di `docker ps` |
 | `ORA-02291: integrity constraint ... parent key not found` | Cabang `KCP-SIM-0x` belum ada di `ALP_DEV` | Jalankan `db/catchup/01-schema.sql` dan `02-seed.sql`, atau sesuaikan kode cabang di prompt |
 | `ORA-00942: table or view does not exist` | Tabel sesi 22 belum ada | Jalankan `db/catchup/` |
 | `GAGAL  data/setoran.json tidak bisa dibaca sebagai JSON` | Agent menulis teks lain di luar array JSON | Minta agent menulis ulang file sesuai OUTPUT FORMAT |
